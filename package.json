@@ -1,0 +1,9 @@
+{
+  "name": "agha-imran-showreel-2026",
+  "version": "1.0.0",
+  "description": "Swiss Kinetic Showreel 2026 e-Portfolio for Prof. Agha Imran Husain with Light/Dark polarity flips, Web Audio beat, and live Video FX",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

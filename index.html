@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" data-polarity="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGHA IMRAN HUSAIN — SHOWREEL 2026 | e-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Real HTML5 <video> Motion Layer fed by live Canvas MediaStream -->
+  <div class="motion-video-layer" aria-hidden="true">
+    <video id="reelBgVideo" autoplay muted loop playsinline></video>
+    <canvas id="reelBgCanvas"></canvas>
+    <div class="vignette-overlay"></div>
+  </div>
+
+  <!-- Top Progress Line (Auto-Showreel timer) -->
+  <div class="reel-timer-bar" aria-hidden="true">
+    <div class="reel-timer-fill" id="reelTimerFill"></div>
+  </div>
+
+  <!-- Pinned Swiss Top Micro-Header -->
+  <header class="swiss-header">
+    <div class="header-left">AGHA IMRAN HUSAIN</div>
+    <div class="header-center">
+      <button type="button" class="pill-ctrl is-playing" id="playReelBtn" title="Play or pause automatic 8-slide showreel">
+        <span class="dot-live" id="playDot"></span>
+        <span id="playReelLabel">PAUSE REEL</span>
+      </button>
+      <label class="pill-ctrl track-select-pill" title="Select showreel music track">
+        <span class="track-tag">MUSIC</span>
+        <select id="trackSelect" aria-label="Select music track">
+          <option value="custom-song" id="customSongOption" selected>It's My Life (MP3)</option>
+          <option value="heavy-metal">Heavy Metal (138 BPM)</option>
+          <option value="swiss-pulse">Swiss Pulse (120 BPM)</option>
+          <option value="cinema-future">Cinema Future (108 BPM)</option>
+          <option value="minimal-focus">Minimal Focus (96 BPM)</option>
+        </select>
+      </label>
+      <button type="button" class="pill-ctrl" id="loadSongBtn" title="Load another MP3/audio file">
+        <span>+ LOAD MP3</span>
+      </button>
+      <input type="file" id="customAudioInput" accept="audio/*" hidden />
+      <audio id="customAudioEl" src="its-my-life.mp3" loop preload="auto" hidden></audio>
+      <button type="button" class="pill-ctrl" id="openDossierBtn">
+        <span>FULL RESUME</span>
+      </button>
+    </div>
+    <div class="header-right">SHOWREEL 2026</div>
+  </header>
+
+  <!-- 8-Slide Kinetic Showreel Stage -->
+  <main class="reel-stage" id="reelStage" aria-live="polite">
+
+    <!-- SLIDE 01 (DARK): KINETIC INTRO -->
+    <section class="reel-slide is-active" data-index="0" data-theme="dark">
+      <div class="ghost-num" aria-hidden="true">01</div>
+      <div class="slide-inner center-left">
+        <p class="kicker-thin anim-rise" style="--d: 0.05s">ASSISTANT PROFESSOR &middot; MANAV RACHNA UNIVERSITY</p>
+        <h1 class="display-xl anim-rise" style="--d: 0.14s">
+          <span class="word-block">Agha</span>
+          <span class="word-block target-word">
+            <span class="target-letter">I<span class="target-orb" aria-hidden="true"><span class="orb-ring"></span><span class="orb-dot"></span><span class="orb-line"></span></span></span>mran
+          </span>
+          <span class="word-block">Husain</span>
+        </h1>
+        <p class="sub-copy anim-rise" style="--d: 0.28s">
+          Department of Computer Science &amp; Technology &middot; School of Engineering &middot; Nearly 19 Years of Academic &amp; Enterprise Leadership.
+        </p>
+        <div class="action-row anim-rise" style="--d: 0.38s">
+          <button type="button" class="btn-swiss primary" id="startShowreelCta">
+            <span>Start Showreel + Audio</span>
+            <span class="arrow">&rarr;</span>
+          </button>
+          <button type="button" class="btn-swiss ghost" data-goto="1">
+            <span>Next Frame</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02 (LIGHT): EXACT REFERENCE HOMAGE ("Hi, I'm" + Orange Target Dot & Ring on i) -->
+    <section class="reel-slide" data-index="1" data-theme="light">
+      <div class="ghost-num" aria-hidden="true">02</div>
+      <div class="slide-inner center-left">
+        <div class="hi-im-lockup anim-rise" style="--d: 0.08s">
+          <span class="hi-text">H<span class="target-i">ı<span class="hi-target" aria-hidden="true"><span class="hi-ring"></span><span class="hi-dot"></span><span class="hi-hairline"></span></span></span>, I&rsquo;m</span>
+        </div>
+        <h2 class="display-lg reveal-delayed anim-rise" style="--d: 0.28s">
+          Agha Imran Husain
+        </h2>
+        <p class="sub-copy anim-rise" style="--d: 0.38s">
+          Educator, Cisco &amp; AWS Instructor, University ERP Team Lead &amp; Researcher bridging <strong>Networking, Cybersecurity &amp; SMART Systems</strong> since <strong>Oct 2007</strong>.
+        </p>
+        <div class="meta-tags anim-rise" style="--d: 0.48s">
+          <span>OCT 2007 &ndash; PRESENT</span>
+          <span>B.TECH &amp; M.TECH CSE</span>
+          <span>FARIDABAD, HARYANA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03 (DARK): FROM CLASSROOM TO SMART NETWORKS RESEARCH -->
+    <section class="reel-slide" data-index="2" data-theme="dark">
+      <div class="ghost-num" aria-hidden="true">03</div>
+      <div class="slide-inner center-left">
+        <div class="connector-stack">
+          <span class="thin-label anim-rise" style="--d: 0.05s">From</span>
+          <h2 class="display-xl-tight anim-rise" style="--d: 0.12s">Classroom</h2>
+          <div class="v-connector anim-draw" style="--d: 0.22s" aria-hidden="true">
+            <span class="v-line"></span>
+            <span class="v-dot"></span>
+          </div>
+          <span class="thin-label anim-rise" style="--d: 0.30s">To</span>
+          <h2 class="display-xl-tight anim-rise" style="--d: 0.38s">SMART Research</h2>
+        </div>
+
+        <div class="detail-strip anim-rise" style="--d: 0.48s">
+          <div class="detail-cell">
+            <small>DOCTORAL TRACK</small>
+            <strong>PhD (Pursuing)</strong>
+            <span>Energy Efficiency within SMART Networks</span>
+          </div>
+          <div class="detail-cell">
+            <small>DEGREES</small>
+            <strong>M.Tech. &amp; B.E. (CSE)</strong>
+            <span>Computer Science &amp; Engineering</span>
+          </div>
+          <div class="detail-cell">
+            <small>PUBLICATIONS</small>
+            <strong>SCOPUS-Indexed</strong>
+            <span>International Conferences &amp; Journals</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04 (LIGHT): CISCO NETACAD CoE & AWS CLOUD -->
+    <section class="reel-slide" data-index="3" data-theme="light">
+      <div class="ghost-num" aria-hidden="true">04</div>
+      <div class="slide-inner center-left">
+        <p class="kicker-thin anim-rise" style="--d: 0.05s">CENTRE OF EXCELLENCE &amp; CLOUD INSTRUCTION</p>
+        <h2 class="display-lg anim-rise" style="--d: 0.12s">
+          Head, <span class="accent-vermilion">Cisco</span> Netacad
+          <br />&amp; AWS Cloud Instructor
+        </h2>
+
+        <div class="swiss-grid-cards anim-rise" style="--d: 0.24s">
+          <div class="swiss-card">
+            <span class="card-num">01</span>
+            <h3>CCNA Certified Instructor</h3>
+            <p>Leading the Centre of Excellence: Cisco Networking Academy (Netacad) at Manav Rachna University.</p>
+          </div>
+          <div class="swiss-card">
+            <span class="card-num">02</span>
+            <h3>AWS Certified Cloud Instructor</h3>
+            <p>Delivering industry-aligned cloud computing and architecture instruction.</p>
+          </div>
+          <div class="swiss-card">
+            <span class="card-num">03</span>
+            <h3>2025 CCNA Credentials</h3>
+            <p>Introduction to Networks (Sep 2025) &middot; Switching, Routing &amp; Wireless (Sep 2025) &middot; Enterprise Networking, Security &amp; Automation (Oct 2025).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05 (DARK): EXACT REFERENCE HOMAGE ("From Strategy |● To Execution" + 8-dot strip + ghosted watermark) -->
+    <section class="reel-slide" data-index="4" data-theme="dark">
+      <div class="ghost-num" aria-hidden="true">05</div>
+      <div class="slide-inner center-left">
+        <div class="connector-stack">
+          <span class="thin-label anim-rise" style="--d: 0.05s">From</span>
+          <h2 class="display-xl-tight anim-rise" style="--d: 0.12s">Strategy</h2>
+          <div class="v-connector anim-draw" style="--d: 0.22s" aria-hidden="true">
+            <span class="v-line"></span>
+            <span class="v-dot"></span>
+          </div>
+          <span class="thin-label anim-rise" style="--d: 0.30s">To</span>
+          <h2 class="display-xl-tight anim-rise" style="--d: 0.38s">Execution</h2>
+        </div>
+
+        <!-- 8-dot sequence matching Screenshot 2 -->
+        <div class="eight-dots anim-rise" style="--d: 0.44s" aria-hidden="true">
+          <span class="lit"></span><span class="lit"></span><span class="lit"></span><span class="lit"></span><span class="lit"></span>
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="exec-grid anim-rise" style="--d: 0.50s">
+          <article class="exec-card">
+            <div class="exec-card-top">
+              <span class="exec-time">SINCE JULY 2017 &middot; 9+ YEARS</span>
+              <span class="exec-badge">ERP SYSTEM</span>
+            </div>
+            <h3>Establishing &amp; Leading MRU ERP</h3>
+            <p>Serving as <strong>ERP Team Lead since July 2017 (9+ years)</strong>, establishing and scaling Manav Rachna University&rsquo;s enterprise resource planning initiatives across academic and administrative workflows.</p>
+          </article>
+
+          <article class="exec-card">
+            <div class="exec-card-top">
+              <span class="exec-time">~19-YEAR MRU TENURE &middot; SECTOR HEAD</span>
+              <span class="exec-badge">ADMISSIONS</span>
+            </div>
+            <h3>MRU Admissions Operations</h3>
+            <p>Dedicated extensive multi-year leadership as <strong>Sector Head (Admissions)</strong> within a nearly 19-year MRU career (Oct 2007 &ndash; Present), overseeing admissions operations and outreach for the department/sector.</p>
+          </article>
+
+          <article class="exec-card">
+            <div class="exec-card-top">
+              <span class="exec-time">SOLE OWNERSHIP &middot; CST DEPT</span>
+              <span class="exec-badge">NBA BUDGET</span>
+            </div>
+            <h3>NBA Budget Criteria &mdash; Single-Handedly</h3>
+            <p><strong>Single-handedly</strong> manages the CST departmental budget and executes all budget-related criteria in <strong>NBA accreditation</strong> of MRU, alongside NAAC and IQAC (IFQE) quality governance.</p>
+          </article>
+        </div>
+
+        <div class="exec-pills anim-rise" style="--d: 0.60s">
+          <span>Multi-dimensional Record Card System (MRCS)</span>
+          <span>Course ePortfolio Documentation</span>
+          <span>Industry Day Outreach</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06 (LIGHT): CYBERSECURITY SPOC & 4 IBM BADGES -->
+    <section class="reel-slide" data-index="5" data-theme="light">
+      <div class="ghost-num" aria-hidden="true">06</div>
+      <div class="slide-inner center-left">
+        <p class="kicker-thin anim-rise" style="--d: 0.05s">CYBERSECURITY LEADERSHIP &amp; IBM BADGES</p>
+        <h2 class="display-lg anim-rise" style="--d: 0.12s">
+          Cyber<span class="accent-vermilion">security</span> SPOC
+          <br />&amp; Curriculum Lead
+        </h2>
+        <p class="sub-copy anim-rise" style="--d: 0.22s">
+          SPOC at MRU for Cybersecurity &amp; Threat Intelligence (Cisco Program &amp; Quick Heal Program), Lead for Cybersecurity Curriculum Design, ATAL FDPs &amp; CTF Events.
+        </p>
+        <div class="badge-grid anim-rise" style="--d: 0.34s">
+          <div class="ibm-row"><span class="dot-or"></span><span>IBM Badge &mdash; Cybersecurity Compliance Framework &amp; System Administration</span></div>
+          <div class="ibm-row"><span class="dot-or"></span><span>IBM Badge &mdash; Cybersecurity Roles, Processes &amp; Operating System Security</span></div>
+          <div class="ibm-row"><span class="dot-or"></span><span>IBM Badge &mdash; Network Security &amp; Database Vulnerabilities</span></div>
+          <div class="ibm-row"><span class="dot-or"></span><span>IBM Badge &mdash; Introduction to Cybersecurity Tools &amp; Cyber Attacks</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07 (DARK): FOUNDER & DIRECTOR — MRU CYBER SQUAD -->
+    <section class="reel-slide" data-index="6" data-theme="dark">
+      <div class="ghost-num" aria-hidden="true">07</div>
+      <div class="slide-inner center-left">
+        <p class="kicker-thin anim-rise" style="--d: 0.05s">STUDENT CYBERSECURITY CLUB &middot; MANAV RACHNA UNIVERSITY</p>
+        <h2 class="display-lg anim-rise" style="--d: 0.12s">
+          Founder <span class="accent-vermilion">&amp;</span> Director,
+          <br />MRU Cyber Squad
+        </h2>
+        <p class="sub-copy anim-rise" style="--d: 0.22s">
+          Founded and direct <strong>MRU Cyber Squad</strong>, a flagship student cybersecurity club at Manav Rachna University empowering students across the university with hands-on security skills.
+        </p>
+
+        <div class="swiss-grid-cards anim-rise" style="--d: 0.34s">
+          <div class="swiss-card">
+            <span class="card-num">24+ EVENTS</span>
+            <h3>More Than 24 Programs</h3>
+            <p>Organized over 24 cybersecurity workshops, Capture The Flag (CTF) competitions, guest lectures, and intensive bootcamps.</p>
+          </div>
+          <div class="swiss-card">
+            <span class="card-num">UNIVERSITY-WIDE</span>
+            <h3>Cross-Campus Impact</h3>
+            <p>Delivering practical cybersecurity training and awareness for students across the entire university.</p>
+          </div>
+          <div class="swiss-card">
+            <span class="card-num">FORMATS</span>
+            <h3>Workshops &middot; CTF &middot; Bootcamps</h3>
+            <p>Hands-on labs, industry guest lectures, live threat-defense drills, and competitive CTF challenges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08 (LIGHT): CONFERENCES, SIMULATORS & 2025 AWARD -->
+    <section class="reel-slide" data-index="7" data-theme="light">
+      <div class="ghost-num" aria-hidden="true">08</div>
+      <div class="slide-inner center-left">
+        <p class="kicker-thin anim-rise" style="--d: 0.05s">GLOBAL CONFERENCES &middot; TOOLS &middot; RECOGNITION</p>
+        <h2 class="display-lg anim-rise" style="--d: 0.12s">
+          CIAIS-2021 <span class="accent-vermilion">&amp;</span> ICASS 2026
+        </h2>
+
+        <div class="swiss-grid-cards anim-rise" style="--d: 0.24s">
+          <div class="swiss-card">
+            <span class="card-num">2025</span>
+            <h3>Manav Rachna Academic Excellence Award</h3>
+            <p>Recipient of the 2025 institutional honor for excellence in teaching, research, and university leadership.</p>
+          </div>
+          <div class="swiss-card">
+            <span class="card-num">SIM</span>
+            <h3>Networking Simulators</h3>
+            <p>Cisco Packet Tracer &middot; NS-2 (Network Simulator 2) &middot; MATLAB</p>
+          </div>
+          <div class="swiss-card">
+            <span class="card-num">PRO</span>
+            <h3>Workflow &amp; Events</h3>
+            <p>MS Word, Excel, PowerPoint, Outlook &middot; Workshops, ATAL FDPs &amp; International Conferences.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09 (DARK): BOLD ACHIEVEMENT — aghaZ DIGITAL SOLUTIONS ECOSYSTEM -->
+    <section class="reel-slide" data-index="8" data-theme="dark">
+      <div class="ghost-num" aria-hidden="true">09</div>
+      <div class="slide-inner center-left">
+        <p class="kicker-thin anim-rise" style="--d: 0.05s">BOLD ACHIEVEMENT &middot; IN-HOUSE UNIVERSITY INNOVATION</p>
+        <h2 class="display-lg anim-rise" style="--d: 0.12s">
+          <span class="accent-vermilion">aghaZ</span> &mdash; 14 Live Digital Solutions
+        </h2>
+        <p class="sub-copy anim-rise" style="--d: 0.20s">
+          Built and launched <strong>aghaZ &mdash; The Beginning</strong> (<em>Observe &rarr; Identify &rarr; Build &rarr; Simplify</em>): an ecosystem of 14 production digital tools transforming attendance, classrooms, faculty ops, placements, research &amp; examinations at MRU.
+        </p>
+
+        <div class="aghaz-grid anim-rise" style="--d: 0.30s">
+          <article class="exec-card">
+            <div class="exec-card-top">
+              <span class="exec-time">ATTENDANCE &amp; EXAMS</span>
+              <span class="exec-badge">5 TOOLS</span>
+            </div>
+            <h3>Attendance &amp; Exam Readiness</h3>
+            <p>Attendance Monitoring &middot; Multi-Section Attendance &middot; Debarred List Generator &middot; Exam Seat Finder &middot; Exam Result Checker</p>
+          </article>
+
+          <article class="exec-card">
+            <div class="exec-card-top">
+              <span class="exec-time">FACULTY &amp; CLASSROOMS</span>
+              <span class="exec-badge">5 TOOLS</span>
+            </div>
+            <h3>Smart Campus Operations</h3>
+            <p>Free Classroom Finder &middot; Faculty Timetable &middot; Faculty Appraisal &middot; CST Adjustment Finder &middot; Exam Duty Adjustment</p>
+          </article>
+
+          <article class="exec-card">
+            <div class="exec-card-top">
+              <span class="exec-time">STRATEGIC &amp; QA</span>
+              <span class="exec-badge">4 TOOLS</span>
+            </div>
+            <h3>Research, Placement &amp; QA</h3>
+            <p>MRU Research Connect &middot; MRU International Collaborations &middot; SoE Placement Dashboard &middot; Course File Comparator</p>
+          </article>
+        </div>
+
+        <div class="action-row anim-rise" style="--d: 0.42s">
+          <a href="https://aghaz-hub.github.io/Solutions/" target="_blank" rel="noopener noreferrer" class="btn-swiss primary">
+            <span>Explore aghaZ Solutions Portal &nearr;</span>
+          </a>
+          <a href="https://aghaz-hub.github.io/MRU_Research_Console/MRU_Research_Connect.html" target="_blank" rel="noopener noreferrer" class="btn-swiss ghost">
+            <span>MRU Research Connect &nearr;</span>
+          </a>
+          <a href="https://aghaz-hub.github.io/MRU-International-Colabs./app.html" target="_blank" rel="noopener noreferrer" class="btn-swiss ghost">
+            <span>International Colabs &nearr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 (LIGHT): LET'S CONNECT -->
+    <section class="reel-slide" data-index="9" data-theme="light">
+      <div class="ghost-num" aria-hidden="true">10</div>
+      <div class="slide-inner center-left">
+        <p class="kicker-thin anim-rise" style="--d: 0.05s">OPEN FOR ACADEMIC &amp; RESEARCH COLLABORATION</p>
+        <h2 class="display-xl-tight anim-rise" style="--d: 0.12s">
+          Let&rsquo;s <span class="accent-vermilion">Connect.</span>
+        </h2>
+
+        <div class="contact-swiss-grid anim-rise" style="--d: 0.24s">
+          <button type="button" class="contact-box copy-trigger" data-copy="agha@mru.edu.in">
+            <small>EMAIL (CLICK TO COPY)</small>
+            <strong>agha@mru.edu.in</strong>
+          </button>
+          <button type="button" class="contact-box copy-trigger" data-copy="9311849831">
+            <small>PHONE (CLICK TO COPY)</small>
+            <strong>9311849831</strong>
+          </button>
+          <div class="contact-box">
+            <small>ADDRESS</small>
+            <strong>Department of CST, Manav Rachna University, Faridabad</strong>
+          </div>
+        </div>
+
+        <div class="action-row anim-rise" style="--d: 0.36s">
+          <button type="button" class="btn-swiss primary" id="replayShowreelBtn">
+            <span>Replay Showreel (01 / 10)</span>
+          </button>
+          <button type="button" class="btn-swiss ghost" id="openDossierBottomBtn">
+            <span>View Full Resume Dossier</span>
+          </button>
+          <a href="mailto:agha@mru.edu.in" class="btn-swiss ghost">
+            <span>Send Email &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pinned Swiss Bottom Micro-Footer (Exact Reference Layout) -->
+  <footer class="swiss-footer">
+    <div class="footer-counter">
+      <span id="slideCounterText">01 / 10</span>
+      <span class="counter-dot" aria-hidden="true"></span>
+    </div>
+
+    <div class="footer-nav-controls">
+      <button type="button" class="nav-arrow-btn" id="prevSlideBtn" aria-label="Previous slide">&larr;</button>
+      <div class="slide-dots" id="slideDots" role="tablist" aria-label="Showreel slides">
+        <button type="button" class="s-dot is-active" data-goto="0" aria-label="Slide 1"></button>
+        <button type="button" class="s-dot" data-goto="1" aria-label="Slide 2"></button>
+        <button type="button" class="s-dot" data-goto="2" aria-label="Slide 3"></button>
+        <button type="button" class="s-dot" data-goto="3" aria-label="Slide 4"></button>
+        <button type="button" class="s-dot" data-goto="4" aria-label="Slide 5"></button>
+        <button type="button" class="s-dot" data-goto="5" aria-label="Slide 6"></button>
+        <button type="button" class="s-dot" data-goto="6" aria-label="Slide 7"></button>
+        <button type="button" class="s-dot" data-goto="7" aria-label="Slide 8"></button>
+        <button type="button" class="s-dot" data-goto="8" aria-label="Slide 9"></button>
+        <button type="button" class="s-dot" data-goto="9" aria-label="Slide 10"></button>
+      </div>
+      <button type="button" class="nav-arrow-btn" id="nextSlideBtn" aria-label="Next slide">&rarr;</button>
+    </div>
+
+    <div class="footer-right">
+      <button type="button" class="music-nudge" id="musicNudgeBtn">TAP FOR MUSIC</button>
+      <span class="portfolio-label">PORTFOLIO</span>
+      <button type="button" class="audio-fab" id="audioFab" aria-pressed="false" title="Toggle Showreel Music">
+        <svg class="icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2.2"/>
+          <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+        <svg class="icon-sound" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Full Resume Dossier Drawer (Complete 2-Page Resume + Print PDF) -->
+  <aside class="dossier-drawer" id="resumeDrawer" aria-hidden="true" role="dialog" aria-label="Complete Resume Dossier">
+    <div class="dossier-backdrop" id="dossierBackdrop"></div>
+    <div class="dossier-panel">
+      <div class="dossier-top">
+        <div>
+          <span class="mono-kicker">COMPLETE CURRICULUM VITAE</span>
+          <h2>AGHA IMRAN HUSAIN</h2>
+          <p>Assistant Professor, Department of Computer Science &amp; Technology, Manav Rachna University</p>
+          <p class="dossier-contact">Department of CST, Manav Rachna University, Faridabad &middot; 9311849831 &middot; agha@mru.edu.in</p>
+        </div>
+        <div class="dossier-actions">
+          <button type="button" class="btn-swiss primary" id="printDossierBtn">Print / Save PDF</button>
+          <button type="button" class="btn-swiss ghost" id="closeDossierBtn">Close &times;</button>
+        </div>
+      </div>
+
+      <div class="dossier-body">
+        <section class="dossier-block">
+          <h3>PROFILE SUMMARY</h3>
+          <p>Faculty member in the Department of Computer Science &amp; Technology, School of Engineering, at Manav Rachna University with close to 19 years of experience spanning teaching, academic administration, and course coordination. Combines subject-matter expertise in networking and cybersecurity with hands-on experience in enterprise systems (ERP), and academic research and publication.</p>
+        </section>
+
+        <section class="dossier-block">
+          <h3>PROFESSIONAL EXPERIENCE &mdash; Assistant Professor | Manav Rachna University (Oct 2007 &ndash; Present)</h3>
+          <ul>
+            <li>Teach core and elective courses of B.Tech and M.Tech in CSE.</li>
+            <li>Pursuing PhD in Energy Efficiency within SMART networks.</li>
+            <li>Serving as ERP Team Lead (since July 2017 &mdash; 9+ years), establishing and overseeing enterprise resource planning (ERP) initiatives for Manav Rachna University.</li>
+            <li>Served as Sector Head (Admissions), dedicating extensive multi-year service to managing admissions operations for the department/sector within a ~19-year MRU tenure.</li>
+            <li>CCNA Certified Instructor and AWS Certified Cloud Instructor.</li>
+            <li>Published multiple SCOPUS-indexed research papers in international conferences and journals.</li>
+            <li>Successfully organized the International Conference on Computational Intelligence in Analytics and Information Systems (CIAIS-2021).</li>
+            <li>Organized the 1st International Conference on Intelligent Computing and Automation for Sustainable Solutions (ICASS 2026).</li>
+          </ul>
+        </section>
+
+        <section class="dossier-block">
+          <h3>BOLD ACHIEVEMENT &mdash; aghaZ DIGITAL SOLUTIONS ECOSYSTEM (<a href="https://aghaz-hub.github.io/Solutions/" target="_blank" rel="noopener noreferrer">aghaz-hub.github.io/Solutions</a>)</h3>
+          <p>Creator of <strong>aghaZ &mdash; The Beginning</strong>, a suite of 14 live academic and university digital tools built to simplify everyday institutional workflows:</p>
+          <ul>
+            <li><strong>Attendance &amp; Exam Readiness:</strong> Attendance Monitoring, Multi-Section Attendance, Debarred List Generator, Exam Seat Finder, Exam Result Checker.</li>
+            <li><strong>Smart Campus &amp; Faculty Ops:</strong> Free Classroom Finder, Faculty Timetable, Faculty Appraisal, CST Preference-wise Adjustment Finder, Exam Duty Adjustment.</li>
+            <li><strong>Strategic, Placement &amp; Quality Assurance:</strong> MRU Research Connect, MRU International Collaborations, SoE Placement Dashboard, Course File Comparator.</li>
+          </ul>
+        </section>
+
+        <section class="dossier-block">
+          <h3>INSTITUTIONAL ROLES &amp; RESPONSIBILITIES</h3>
+          <ul>
+            <li>Head, Centre of Excellence: Cisco Networking Academy (Netacad), Manav Rachna University.</li>
+            <li>SPOC (Single Point of Contact), MRU, for the Cybersecurity &amp; Threat Intelligence course under the Cisco Program and the Quick Heal Program.</li>
+            <li>Handle institutional accreditation and quality assurance criteria for NBA, NAAC, and IQAC (IFQE).</li>
+            <li>Organize ATAL FDPs (AICTE Training and Learning Academy Faculty Development Programmes) at MRU.</li>
+            <li>Founder &amp; Director of <strong>MRU Cyber Squad</strong>, a university student club that has organized more than 24 cybersecurity workshops, CTFs, guest lectures, and bootcamps for students across the university.</li>
+            <li>Organized numerous conferences, workshops, and CTF (Capture the Flag) events at MRU.</li>
+            <li>Lead, Curriculum Design: Cybersecurity Program.</li>
+            <li>Single-handedly manage departmental budget and handled all budget-related criteria in NBA accreditation of MRU, CST Department.</li>
+            <li>Worked on Multi-dimensional Record Card System (MRCS) scorecards, evaluating student performance across Knowledge Acquisition, Employability Enhancement, and Student Engagement dimensions.</li>
+            <li>Contributed to course ePortfolio documentation.</li>
+            <li>Coordinated Industry Day outreach communication to industry partners.</li>
+          </ul>
+        </section>
+
+        <div class="dossier-two-col">
+          <section class="dossier-block">
+            <h3>CERTIFICATIONS &amp; BADGES</h3>
+            <ul>
+              <li>CCNA Certified Instructor</li>
+              <li>AWS Certified Cloud Instructor</li>
+              <li>CCNA: Introduction to Networks &mdash; Cisco Networking Academy (Sep 2025)</li>
+              <li>CCNA: Switching, Routing, and Wireless Essentials &mdash; Cisco Networking Academy (Sep 2025)</li>
+              <li>CCNA: Enterprise Networking, Security, and Automation &mdash; Cisco Networking Academy (Oct 2025)</li>
+              <li>IBM Badge &mdash; Cybersecurity Compliance Framework &amp; System Administration</li>
+              <li>IBM Badge &mdash; Cybersecurity Roles, Processes &amp; Operating System Security</li>
+              <li>IBM Badge &mdash; Network Security &amp; Database Vulnerabilities</li>
+              <li>IBM Badge &mdash; Introduction to Cybersecurity Tools &amp; Cyber Attacks</li>
+            </ul>
+          </section>
+
+          <section class="dossier-block">
+            <h3>EDUCATION, TECHNICAL SKILLS &amp; AWARDS</h3>
+            <ul>
+              <li><strong>PhD (Pursuing)</strong> &mdash; Energy Efficiency within SMART Networks</li>
+              <li><strong>M.Tech.</strong> (Computer Science &amp; Engineering)</li>
+              <li><strong>B.E.</strong> (Computer Science &amp; Engineering)</li>
+              <li><strong>Networking Simulators:</strong> Cisco Packet Tracer, NS-2, MATLAB</li>
+              <li><strong>Productivity &amp; Workflow:</strong> MS Word, MS Excel, MS PowerPoint, MS Outlook</li>
+              <li><strong>Award:</strong> Recipient, Manav Rachna Academic Excellence Award (2025)</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="showreel-audio.js"></script>
+  <script src="showreel-video.js"></script>
+  <script src="showreel-app.js"></script>
+</body>
+</html>
