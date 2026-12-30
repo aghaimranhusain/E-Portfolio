@@ -39,6 +39,7 @@
       this.step = 0;
       this.timer = null;
       this.onBeatListeners = [];
+      this.onStateListeners = [];
       this.customAudioEl = null;
       this.customSourceNode = null;
       this.customObjectUrl = null;
@@ -151,6 +152,14 @@
       if (typeof fn === 'function') this.onBeatListeners.push(fn);
     }
 
+    onStateChange(fn) {
+      if (typeof fn === 'function') this.onStateListeners.push(fn);
+    }
+
+    emitState(playing) {
+      for (const fn of this.onStateListeners) fn(playing);
+    }
+
     ensureContext() {
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -250,7 +259,13 @@
       if (this.trackId === 'custom-song' && this.customAudioEl && this.customAudioEl.getAttribute('src')) {
         this.connectCustomMediaSource();
         this.customAudioEl.volume = 0.85;
-        this.customAudioEl.play().catch(() => {});
+        const p = this.customAudioEl.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            this.stop();
+            this.emitState(false);
+          });
+        }
         let fallbackBeatTick = 0;
         this.customBeatTimer = setInterval(() => {
           if (this.customSourceNode && this.analyser && this.freqData) {

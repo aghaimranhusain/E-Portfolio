@@ -80,10 +80,15 @@
   }
 
   function startMusicIfAllowed() {
-    if (audio.isPlaying || userExplicitlyMuted) return;
+    if (audio.isPlaying || userExplicitlyMuted) return false;
     const ok = audio.start();
     syncAudioIcon(ok);
+    return ok;
   }
+
+  audio.onStateChange((playing) => {
+    syncAudioIcon(playing);
+  });
 
   // Beat-synced CSS & Canvas visual pulse
   audio.onBeat((stepInBar) => {
@@ -123,13 +128,17 @@
     }
   }
 
-  // Unlock music cleanly on first gesture anywhere (unless user clicks Mute directly)
+  // Unlock music cleanly on first valid click/keydown gesture (works across desktop & mobile)
   function handleFirstGesture(e) {
-    if (e.target.closest('#audioFab')) return;
-    startMusicIfAllowed();
-    window.removeEventListener('pointerdown', handleFirstGesture);
+    if (e.target && e.target.closest && e.target.closest('#audioFab')) return;
+    const started = startMusicIfAllowed();
+    if (started) {
+      window.removeEventListener('click', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
+    }
   }
-  window.addEventListener('pointerdown', handleFirstGesture);
+  window.addEventListener('click', handleFirstGesture);
+  window.addEventListener('keydown', handleFirstGesture);
 
   // Navigation Events
   prevSlideBtn.addEventListener('click', () => goToSlide(currentIdx - 1));
